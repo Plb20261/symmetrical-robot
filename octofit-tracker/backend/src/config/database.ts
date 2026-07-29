@@ -9,10 +9,15 @@ mongoose
     console.log('Connected to octofit_db');
   })
   .catch((error) => {
-    console.error('Error connecting to octofit_db:', error);
-    process.exit(1);
+    console.warn('MongoDB unavailable, continuing without a database connection:', error.message);
   });
 
-db.on('error', console.error.bind(console, 'connection error:'));
+db.on('error', (error) => {
+  console.error('connection error:', error);
+});
+
+db.on('disconnected', () => {
+  console.warn('MongoDB disconnected');
+});
 
 export default db;
